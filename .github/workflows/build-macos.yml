@@ -1,0 +1,25 @@
+name: Build Shot4Fun macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Shot4Fun.app
+        run: |
+          chmod +x build_app.sh
+          ./build_app.sh
+          zip -r Shot4Fun-macOS.zip Shot4Fun.app
+
+      - name: Upload Shot4Fun.app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shot4Fun-macOS
+          path: Shot4Fun-macOS.zip

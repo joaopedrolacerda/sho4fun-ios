@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+Shot4Fun.app/
+*.zip
+.DS_Store
